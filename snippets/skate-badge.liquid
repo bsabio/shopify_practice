@@ -1,0 +1,14 @@
+{% doc %}
+  Renders a small skateboarding badge used next to the logo or on product cards.
+
+  @param {string} [text] - Label text to show inside the badge. Defaults to "Skate".
+  @param {string} [size] - "small" or omitted for default size.
+
+  @example
+  {% render 'skate-badge', text: 'EST. 2025' %}
+{% enddoc %}
+
+{%- assign txt = text | default: 'Skate' -%}
+{%- assign small_class = size == 'small' or size == 'sm' ? ' skate-badge--small' : '' -%}
+
+<span class="skate-badge{{ small_class }}" role="note">{{ txt }}</span>
